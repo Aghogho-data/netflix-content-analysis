@@ -111,12 +111,6 @@ A filled map of content by country, the top 10 producing countries, the most com
 
 ---
 
-## 🔗 Related Project
-
-**[Netflix Three-Statement Financial Model & DCF Valuation](#)**: forecasts Netflix's income statement, balance sheet and cash flow for 2026–2031 from its 10-K filings, and values the shares with a DCF.
-
----
-
 ## 📁 Repository Structure
 
 ```
