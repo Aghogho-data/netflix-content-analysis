@@ -2,7 +2,7 @@
 
 An interactive Power BI dashboard analysing **8,807 Netflix movies and TV shows**. It covers how the catalogue grew, who it is made for, where the content comes from, and the rise of Nollywood on the platform.
 
-![Overview](screenshots/overview.png)
+![Overview](overview.png)
 
 ---
 
@@ -71,15 +71,15 @@ RETURN MAXX(TopRow, Country[country])
 ### 1. Overview
 KPI cards, titles added per year, the audience breakdown (with a **ratings tooltip page**), movies vs TV shows, and additions by month.
 
-![Overview](screenshots/overview.png)
+![Overview](overview.png)
 
 ### 2. Global & Genre View
 A filled map of content by country, the top 10 producing countries, the most common genres, and a **Nollywood spotlight**.
 
-![Global & Genre](screenshots/global_genre.png)
+![Global & Genre](global_genre.png)
 
 ### 3. Insights & Recommendations
-![Insights](screenshots/insights.png)
+![Insights](insights.png)
 
 ---
 
@@ -121,14 +121,14 @@ A filled map of content by country, the top 10 producing countries, the most com
 
 ```
 netflix-content-analysis/
-├── Netflix_Dashboard.pbix
-├── data/netflix_titles.csv
-├── screenshots/
-│   ├── overview.png
-│   ├── global_genre.png
-│   └── insights.png
+├── Netflix-Dashboard.pbix
+├── overview.png
+├── global_genre.png
+├── insights.png
 └── README.md
 ```
+
+The raw data (`netflix_titles.csv`) can be downloaded from [Kaggle](https://www.kaggle.com/datasets/shivamb/netflix-shows).
 
 ---
 
