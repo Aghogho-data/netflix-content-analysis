@@ -33,6 +33,7 @@ An interactive Power BI dashboard analysing **8,807 Netflix movies and TV shows*
 | `country` and `listed_in` held several values in one cell | Built separate **Country** (10,843 rows) and **Genre** (19,323 rows) tables using *split into rows* and *trim* |
 | Untrimmed country names (" India" vs "India") inflated the country count to 197 | Trimmed, giving **123** distinct countries |
 | 10 titles had no `date_added` | Kept as blank and excluded from time-based visuals only |
+| `director` held several names in one cell (614 titles), splitting directors' totals | Built a separate **Director** table (split into rows, trimmed, "Unknown" removed) |
 | 14 US content ratings are hard to read for a non-US audience | Grouped them into 5 **audience groups**: Kids, Older Kids, Teens, Adults, Not Rated |
 
 ---
@@ -43,10 +44,12 @@ A simple star-style model:
 
 ```
 Country (many) ──► netflix_titles (1) ◄── (many) Genre
-                         show_id
+                         │ show_id
+                         ▼
+                   Director (many)
 ```
 
-- `netflix_titles[show_id]` is linked one-to-many to `Country` and to `Genre`, with **cross-filter direction set to Both**.
+- `netflix_titles[show_id]` is linked one-to-many to `Country`, `Genre` and `Director`, with **cross-filter direction set to Both**.
 - Counts use `DISTINCTCOUNT(show_id)`, so co-produced titles and multi-genre titles are not double-counted.
 
 **Key DAX measures**
@@ -69,12 +72,12 @@ RETURN MAXX(TopRow, Country[country])
 ## 📊 Dashboard Pages
 
 ### 1. Overview
-KPI cards, titles added per year, the audience breakdown (with a **ratings tooltip page**), movies vs TV shows, and additions by month.
+KPI cards with icons, titles added per year, the audience breakdown (with a **ratings tooltip page** whose title changes with the group you hover over), movies vs TV shows, and additions by month.
 
 ![Overview](overview.png)
 
 ### 2. Global & Genre View
-A filled map of content by country, the top 10 producing countries, the most common genres, and a **Nollywood spotlight**.
+A filled map of content by country, the top 10 producing countries, the most common genres, and a **Nollywood spotlight**. Hovering over a country or a Nollywood year opens a **Top Directors tooltip page**, e.g. *Top Directors – Nigeria (2020)*.
 
 ![Global & Genre](global_genre.png)
 
@@ -90,7 +93,7 @@ A filled map of content by country, the top 10 producing countries, the most com
 3. **Adult-focused catalogue:** **46%** of titles are for adults and only **6%** are for young kids.
 4. **Q4 is peak season:** December (813) and October (760) are the busiest months, and February (454) is the quietest.
 5. **US-led but global:** titles come from 123 countries. The US (3,690), India (1,046) and the UK (806) lead. South Korea and Japan lean towards TV, while India is 92% movies.
-6. **Nollywood is rising:** there were only 4 Nigerian titles before 2019, then **99 from 2019 to 2021**. 91% of them are movies, mainly dramas, comedies and romance.
+6. **Nollywood is rising:** there were only 4 Nigerian titles before 2019, then **99 from 2019 to 2021**, led by directors **Kunle Afolayan (7)** and **Omoni Oboli (6)**. 91% of them are movies.
 
 ## ✅ Recommendations
 
@@ -99,7 +102,7 @@ A filled map of content by country, the top 10 producing countries, the most com
 3. **Expand kids and family content** to win household subscriptions.
 4. **Keep big releases in Q4**, and use February for promotions.
 5. **Grow international originals**, especially Korean and Japanese series.
-6. **Commission Nigerian TV series** to build on Nollywood's momentum.
+6. **Commission Nigerian TV series** from proven Nollywood directors like Kunle Afolayan, to build on this momentum.
 
 ---
 
